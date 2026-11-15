@@ -82,7 +82,7 @@ class Todo:
         
         # Is the task completed
         if parts[0] == "x":
-            task.completed = True
+            task.__completed = True  # pyright: ignore[reportPrivateUsage]
             _ = parts.pop(0)
         
         # Is the task prioritized

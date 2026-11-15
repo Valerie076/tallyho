@@ -1,0 +1,59 @@
+from typing import override
+
+import tallies  # pyright: ignore[reportMissingTypeStubs]
+
+from tallyho.domain.length import Length
+from tallyho.domain.recurrence import Recurrence
+
+
+class Task(tallies.Task):
+    def __init__(
+        self,
+        desc: str,
+        creation_date: str | None = None,
+        completion_date: str | None = None,
+        priority: tallies.Priority | None = None,
+        projects: list[str] | None = None,
+        contexts: list[str] | None = None,
+        tags: dict[str, str] | None = None,
+        completed: bool = False,
+        due: str | None = None,
+        threshold: str | None = None,
+        recurrence: Recurrence | None = None,
+        length: Length | None = None,
+        difficulty: float | None = None,
+        details: str | None = None,
+        links: list[str] | None = None
+    ) -> None:
+        super().__init__(desc, creation_date, completion_date, priority, projects, contexts, tags, completed)
+        self.due: str | None = due
+        self.threshold: str | None = threshold
+        self.recurrence: Recurrence | None = recurrence
+        self.length: Length | None = length
+        self.difficulty: float | None = difficulty
+        self.details: str | None = details
+        self.links: list[str] | None = links
+    
+    @override
+    def __str__(self) -> str:
+        out: str = super().__str__()
+
+        out += f" due:{self.due} " if self.due else ""
+
+        out += f"t:{self.threshold} " if self.threshold else ""
+
+        if self.recurrence:
+            out += str(self.recurrence) + " "
+
+        out += f"len:{self.length} " if self.length else ""
+
+        out += f"d:{self.difficulty} " if self.difficulty else ""
+
+        if self.links:
+            for link in self.links:
+                out += f"link:{link} "
+        
+        desc_loc = out.find(self.desc) + len(self.desc)
+        out = out[:desc_loc].strip() + " | " + self.details.strip() + " " + out[desc_loc:].strip() + " " if self.details else out
+
+        return out
