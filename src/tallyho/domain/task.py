@@ -5,7 +5,6 @@ import tallies  # pyright: ignore[reportMissingTypeStubs]
 from tallyho.domain.length import Length
 from tallyho.domain.recurrence import Recurrence
 
-
 class Task(tallies.Task):
     def __init__(
         self,

@@ -1,7 +1,8 @@
 from PyQt6.QtWidgets import QMainWindow
 
-from tallyho.ui.main_window import Ui_MainWindow
+from tallyho.ui.ui import Ui_Tallyho
 
-class App(QMainWindow, Ui_MainWindow):
+class App(QMainWindow, Ui_Tallyho):
     def __init__(self) -> None:
         super().__init__()
+        self.setupUi(self)
