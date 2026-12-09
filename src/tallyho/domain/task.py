@@ -54,7 +54,7 @@ class Task(tallies.Task):
 
         out += f"d:{self.difficulty} " if self.difficulty else ""
 
-        out += f"h:{self.hidden} " if self.hidden else ""
+        out += f"h:{str(self.hidden).lower()} " if self.hidden else ""
 
         if self.links:
             for link in self.links:

@@ -212,3 +212,15 @@ class Todo:
         result: list[Task] = [task for task in self.tasks if query in task.desc] if case_sensitive \
                         else [task for task in self.tasks if query.upper() in task.desc.upper()]
         return sorted(result, key=lambda t: t.desc)
+
+    def filter(self, filter: tallies.Filter, value: str) -> list[Task]:
+        match filter:
+            case tallies.Filter.PRIORITY:
+                return []
+                # return [task for task in self.tasks if task.priority]
+            case tallies.Filter.PROJECTS:
+                return [task for task in self.tasks if value in task.projects]
+            case tallies.Filter.CONTEXTS:
+                return [task for task in self.tasks if value in task.contexts]
+            case _:
+                return []

@@ -27,6 +27,11 @@ def main() -> None:
     application.setFont(font)
 
     TodoService.todo = Todo(str(Path.home() / "todo" / "todo.txt"))
+    TodoService.global_projects = TodoService.get_all_projects(TodoService.todo)
+    TodoService.selected_project = next(iter(TodoService.global_projects)) # Get an arbitrary project
+    # for task in TodoService.todo.tasks:
+    #     print(str(task))
+    # print("======================================")
     window = App()
     window.show()
     _ = application.exec()

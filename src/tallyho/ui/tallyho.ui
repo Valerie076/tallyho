@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>919</width>
-    <height>562</height>
+    <width>1222</width>
+    <height>575</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -512,55 +512,49 @@
           </item>
          </widget>
         </item>
-        <item row="11" column="0">
+        <item row="12" column="0">
          <widget class="QLabel" name="projectsLabel">
           <property name="text">
            <string>Projects:</string>
           </property>
          </widget>
         </item>
-        <item row="11" column="1">
-         <widget class="QComboBox" name="projectsComboBox"/>
-        </item>
-        <item row="12" column="0">
+        <item row="13" column="0">
          <widget class="QLabel" name="contextsLabel">
           <property name="text">
            <string>Contexts:</string>
           </property>
          </widget>
         </item>
-        <item row="12" column="1">
-         <widget class="QComboBox" name="contextsComboBox"/>
-        </item>
-        <item row="13" column="0">
+        <item row="14" column="0">
          <widget class="QLabel" name="lengthLabel">
           <property name="text">
            <string>Length:</string>
           </property>
          </widget>
         </item>
-        <item row="14" column="0">
+        <item row="15" column="0">
          <widget class="QLabel" name="difficultyLabel">
           <property name="text">
            <string>Difficulty:</string>
           </property>
          </widget>
         </item>
-        <item row="15" column="0">
+        <item row="16" column="0">
          <widget class="QLabel" name="linksLabel">
           <property name="text">
            <string>Links:</string>
           </property>
          </widget>
         </item>
-        <item row="16" column="0">
+        <item row="17" column="0">
          <widget class="QLabel" name="hiddenLabel">
           <property name="text">
            <string>Hidden:</string>
           </property>
          </widget>
         </item>
-        <item row="16" column="1">
+        <item row="17" column="1">
          <widget class="QCheckBox" name="hiddenCheckBox">
           <property name="maximumSize">
            <size>
@@ -573,14 +567,20 @@
           </property>
          </widget>
         </item>
-        <item row="13" column="1">
+        <item row="14" column="1">
          <widget class="QLineEdit" name="lengthLineEdit"/>
         </item>
-        <item row="14" column="1">
+        <item row="15" column="1">
          <widget class="QLineEdit" name="difficultyLineEdit"/>
         </item>
-        <item row="15" column="1">
+        <item row="16" column="1">
          <widget class="QLineEdit" name="linksLineEdit"/>
+        </item>
+        <item row="13" column="1">
+         <widget class="QLineEdit" name="contextsLineEdit"/>
+        </item>
+        <item row="12" column="1">
+         <widget class="QLineEdit" name="projectsLineEdit"/>
         </item>
        </layout>
       </widget>
@@ -593,7 +593,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>919</width>
+     <width>1222</width>
      <height>19</height>
     </rect>
    </property>
