@@ -1,5 +1,4 @@
 todo.txt
-.direnv/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -153,6 +152,8 @@ activemq-data/
 # Environments
 .env
 .venv
+.direnv
+direnv/
 env/
 venv/
 ENV/
