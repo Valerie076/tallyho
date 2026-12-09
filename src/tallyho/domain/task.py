@@ -18,20 +18,24 @@ class Task(tallies.Task):
         completed: bool = False,
         due: str | None = None,
         threshold: str | None = None,
+        scheduled: str | None = None,
         recurrence: Recurrence | None = None,
         length: Length | None = None,
         difficulty: float | None = None,
         details: str | None = None,
-        links: list[str] | None = None
+        links: list[str] | None = None,
+        hidden: bool | None = None
     ) -> None:
         super().__init__(desc, creation_date, completion_date, priority, projects, contexts, tags, completed)
         self.due: str | None = due
         self.threshold: str | None = threshold
+        self.scheduled: str | None = scheduled
         self.recurrence: Recurrence | None = recurrence
         self.length: Length | None = length
         self.difficulty: float | None = difficulty
         self.details: str | None = details
         self.links: list[str] | None = links
+        self.hidden: bool | None = None
     
     @override
     def __str__(self) -> str:
@@ -41,12 +45,16 @@ class Task(tallies.Task):
 
         out += f"t:{self.threshold} " if self.threshold else ""
 
+        out += f"t:{self.scheduled} " if self.scheduled else ""
+
         if self.recurrence:
             out += str(self.recurrence) + " "
 
         out += f"len:{self.length} " if self.length else ""
 
         out += f"d:{self.difficulty} " if self.difficulty else ""
+
+        out += f"h:{self.hidden} " if self.hidden else ""
 
         if self.links:
             for link in self.links:

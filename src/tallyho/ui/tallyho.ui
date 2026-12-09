@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>919</width>
-    <height>499</height>
+    <height>562</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,17 +24,37 @@
        <number>10</number>
       </property>
       <widget class="QTabWidget" name="leftPanel">
+       <property name="minimumSize">
+        <size>
+         <width>280</width>
+         <height>507</height>
+        </size>
+       </property>
        <property name="maximumSize">
         <size>
          <width>16777215</width>
          <height>16777215</height>
         </size>
        </property>
+       <property name="font">
+        <font>
+         <family>Inter Display Medium</family>
+         <pointsize>15</pointsize>
+         <weight>50</weight>
+         <bold>false</bold>
+        </font>
+       </property>
        <property name="tabPosition">
         <enum>QTabWidget::South</enum>
        </property>
        <property name="currentIndex">
         <number>0</number>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>16</width>
+         <height>16</height>
+        </size>
        </property>
        <widget class="QWidget" name="projectsTab">
         <attribute name="title">
@@ -43,6 +63,14 @@
         <layout class="QVBoxLayout" name="verticalLayout">
          <item>
           <widget class="QLabel" name="projectsTabLabel">
+           <property name="font">
+            <font>
+             <family>Inter Display ExtraBold</family>
+             <pointsize>15</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
            <property name="text">
             <string>Projects</string>
            </property>
@@ -71,6 +99,14 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="font">
+        <font>
+         <family>Inter Display Medium</family>
+         <pointsize>15</pointsize>
+         <weight>50</weight>
+         <bold>false</bold>
+        </font>
+       </property>
        <property name="tabPosition">
         <enum>QTabWidget::South</enum>
        </property>
@@ -96,17 +132,50 @@
              <verstretch>0</verstretch>
             </sizepolicy>
            </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <family>Inter ExtraBold</family>
+             <pointsize>15</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
            <property name="text">
             <string>Project &gt; Sub Project</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
            </property>
           </widget>
          </item>
          <item>
           <layout class="QVBoxLayout" name="tasksContainer">
+           <property name="spacing">
+            <number>6</number>
+           </property>
            <property name="sizeConstraint">
-            <enum>QLayout::SetMaximumSize</enum>
+            <enum>QLayout::SetMinAndMaxSize</enum>
            </property>
           </layout>
+         </item>
+         <item>
+          <spacer name="verticalSpacer">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
          </item>
         </layout>
        </widget>
@@ -126,31 +195,20 @@
        <layout class="QFormLayout" name="formLayout">
         <item row="0" column="0">
          <widget class="QLabel" name="detailPanelsLabel">
+          <property name="font">
+           <font>
+            <family>Inter Display ExtraBold</family>
+            <pointsize>15</pointsize>
+            <weight>75</weight>
+            <bold>true</bold>
+           </font>
+          </property>
           <property name="text">
            <string>Task Details</string>
           </property>
          </widget>
         </item>
         <item row="1" column="0" colspan="2">
-         <widget class="QPlainTextEdit" name="plainTextEdit">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>25</height>
-           </size>
-          </property>
-          <property name="documentTitle">
-           <string/>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="0" colspan="2">
          <widget class="QLineEdit" name="descriptionEdit">
           <property name="text">
            <string/>
@@ -160,14 +218,14 @@
           </property>
          </widget>
         </item>
-        <item row="3" column="0">
+        <item row="2" column="0">
          <widget class="QLabel" name="detailsLabel">
           <property name="text">
            <string>Details:</string>
           </property>
          </widget>
         </item>
-        <item row="4" column="0" colspan="2">
+        <item row="3" column="0" colspan="2">
          <widget class="QPlainTextEdit" name="detailsTextEdit">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
@@ -178,7 +236,7 @@
           <property name="maximumSize">
            <size>
             <width>16777215</width>
-            <height>40</height>
+            <height>50</height>
            </size>
           </property>
           <property name="baseSize">
@@ -195,7 +253,7 @@
           </property>
          </widget>
         </item>
-        <item row="5" column="0">
+        <item row="4" column="0">
          <widget class="QLabel" name="creationDateLabel">
           <property name="toolTip">
            <string>The date the task was created</string>
@@ -205,7 +263,7 @@
           </property>
          </widget>
         </item>
-        <item row="5" column="1">
+        <item row="4" column="1">
          <widget class="QDateEdit" name="creationDateEdit">
           <property name="buttonSymbols">
            <enum>QAbstractSpinBox::UpDownArrows</enum>
@@ -218,7 +276,7 @@
           </property>
          </widget>
         </item>
-        <item row="6" column="0">
+        <item row="5" column="0">
          <widget class="QLabel" name="thresholdDateLabel">
           <property name="toolTip">
            <string>The date the task becomes available to complete</string>
@@ -228,7 +286,7 @@
           </property>
          </widget>
         </item>
-        <item row="6" column="1">
+        <item row="5" column="1">
          <widget class="QDateEdit" name="thresholdDateEdit">
           <property name="currentSection">
            <enum>QDateTimeEdit::DaySection</enum>
@@ -238,7 +296,7 @@
           </property>
          </widget>
         </item>
-        <item row="7" column="0">
+        <item row="6" column="0">
          <widget class="QLabel" name="scheduledDateLabel">
           <property name="toolTip">
            <string>The date the task is planned to be completed</string>
@@ -248,7 +306,7 @@
           </property>
          </widget>
         </item>
-        <item row="7" column="1">
+        <item row="6" column="1">
          <widget class="QDateEdit" name="scheduledDateEdit">
           <property name="currentSection">
            <enum>QDateTimeEdit::DaySection</enum>
@@ -258,7 +316,7 @@
           </property>
          </widget>
         </item>
-        <item row="8" column="0">
+        <item row="7" column="0">
          <widget class="QLabel" name="dueDateLabel">
           <property name="toolTip">
            <string>The date the task must be completed by</string>
@@ -268,7 +326,7 @@
           </property>
          </widget>
         </item>
-        <item row="8" column="1">
+        <item row="7" column="1">
          <widget class="QDateEdit" name="dueDateEdit">
           <property name="currentSection">
            <enum>QDateTimeEdit::DaySection</enum>
@@ -278,7 +336,7 @@
           </property>
          </widget>
         </item>
-        <item row="9" column="0">
+        <item row="8" column="0">
          <widget class="QLabel" name="completionDateLabel">
           <property name="toolTip">
            <string>The date the task was completed on</string>
@@ -288,7 +346,7 @@
           </property>
          </widget>
         </item>
-        <item row="9" column="1">
+        <item row="8" column="1">
          <widget class="QDateEdit" name="completionDateEdit">
           <property name="currentSection">
            <enum>QDateTimeEdit::DaySection</enum>
@@ -298,25 +356,30 @@
           </property>
          </widget>
         </item>
-        <item row="10" column="0">
+        <item row="9" column="0">
          <widget class="QLabel" name="recurrenceLabel">
           <property name="text">
            <string>Reccurence:</string>
           </property>
          </widget>
         </item>
-        <item row="11" column="0">
+        <item row="10" column="0">
          <widget class="QLabel" name="priorityLabel">
           <property name="text">
            <string>Priority</string>
           </property>
          </widget>
         </item>
-        <item row="11" column="1">
+        <item row="10" column="1">
          <widget class="QComboBox" name="priorityComboBox">
           <property name="toolTip">
            <string>The priority of the task</string>
           </property>
+          <item>
+           <property name="text">
+            <string>None</string>
+           </property>
+          </item>
           <item>
            <property name="text">
             <string>A</string>
@@ -449,46 +512,75 @@
           </item>
          </widget>
         </item>
-        <item row="12" column="0">
+        <item row="11" column="0">
          <widget class="QLabel" name="projectsLabel">
           <property name="text">
            <string>Projects:</string>
           </property>
          </widget>
         </item>
-        <item row="12" column="1">
+        <item row="11" column="1">
          <widget class="QComboBox" name="projectsComboBox"/>
         </item>
-        <item row="13" column="0">
+        <item row="12" column="0">
          <widget class="QLabel" name="contextsLabel">
           <property name="text">
            <string>Contexts:</string>
           </property>
          </widget>
         </item>
-        <item row="13" column="1">
+        <item row="12" column="1">
          <widget class="QComboBox" name="contextsComboBox"/>
         </item>
-        <item row="14" column="0">
+        <item row="13" column="0">
          <widget class="QLabel" name="lengthLabel">
           <property name="text">
            <string>Length:</string>
           </property>
          </widget>
         </item>
-        <item row="15" column="0">
+        <item row="14" column="0">
          <widget class="QLabel" name="difficultyLabel">
           <property name="text">
            <string>Difficulty:</string>
           </property>
          </widget>
         </item>
-        <item row="16" column="0">
+        <item row="15" column="0">
          <widget class="QLabel" name="linksLabel">
           <property name="text">
            <string>Links:</string>
           </property>
          </widget>
+        </item>
+        <item row="16" column="0">
+         <widget class="QLabel" name="hiddenLabel">
+          <property name="text">
+           <string>Hidden:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="16" column="1">
+         <widget class="QCheckBox" name="hiddenCheckBox">
+          <property name="maximumSize">
+           <size>
+            <width>20</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item row="13" column="1">
+         <widget class="QLineEdit" name="lengthLineEdit"/>
+        </item>
+        <item row="14" column="1">
+         <widget class="QLineEdit" name="difficultyLineEdit"/>
+        </item>
+        <item row="15" column="1">
+         <widget class="QLineEdit" name="linksLineEdit"/>
         </item>
        </layout>
       </widget>

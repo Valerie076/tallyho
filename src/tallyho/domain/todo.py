@@ -16,16 +16,16 @@ class Todo:
 
         with open(file, "r") as f:
             for line in f.readlines():
-                parse: Task | None = self._parse_line(line)
+                parse: Task | None = self.__parse_line(line)
                 if parse:
                     self.add_task(parse)
     
-    def _save(self) -> None:
+    def save(self) -> None:
         with open(self.file, "w") as f:
             for task in self.tasks:
                 _ = f.write(str(task) + "\n")
 
-    def _parse_line(self, line: str) -> Task | None:
+    def __parse_line(self, line: str) -> Task | None:
         task: Task = Task("")
 
         parts: list[str] = line.split()
@@ -92,6 +92,8 @@ class Todo:
                     task.due = value
                 case "t":
                     task.threshold = value
+                case "s":
+                    task.scheduled = value
                 case "r":
                     digits: str = ""
                     for char in value:
@@ -104,15 +106,19 @@ class Todo:
                                 int(digits),
                                 Period(value[len(digits):])
                             ),
-                            tags["start"],
-                            tags["end"]
+                            # tags["start"],
+                            # tags["end"]
+                            "",
+                            ""
                         )
                     else:
                         weekdays = [Weekday(char) for char in list(value)]
                         task.recurrence = Recurrence(
                             weekdays,
-                            tags["start"],
-                            tags["end"]
+                            # tags["start"],
+                            # tags["end"]
+                            "",
+                            ""
                         )
                 case "len":
                     digits_l: str = ""
@@ -126,6 +132,8 @@ class Todo:
                     )
                 case "d":
                     task.difficulty = float(value)
+                case "h":
+                    task.hidden = bool(value)
                 case "start":
                     pass
                 case "end":
@@ -148,7 +156,7 @@ class Todo:
 
     def add_task(self, task: Task) -> None:
         self.tasks.append(task)
-        self._save()
+        self.save()
 
     def create_task(
         self,
@@ -166,7 +174,8 @@ class Todo:
         length: Length | None = None,
         difficulty: float | None = None,
         details: str | None = None,
-        links: list[str] | None = None
+        links: list[str] | None = None,
+        hidden: bool | None = None
     ) -> Task:
         task = Task(
             desc,
@@ -183,20 +192,21 @@ class Todo:
             length,
             difficulty,
             details,
-            links
+            links,
+            hidden
         )
         
         self.tasks.append(task)
-        self._save()
+        self.save()
         return task
     
     def complete_task_by_index(self, index: int) -> None:
         self.tasks[index].complete_task()
-        self._save()
+        self.save()
     
     def complete_task(self, task: Task) -> None:
         task.complete_task()
-        self._save()
+        self.save()
         
     def search_by_desc(self, query: str, case_sensitive: bool = False) -> list[Task] | None:
         result: list[Task] = [task for task in self.tasks if query in task.desc] if case_sensitive \

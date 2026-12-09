@@ -1,12 +1,17 @@
 from PyQt6.QtWidgets import QApplication
 import qdarktheme
+from pathlib import Path
 
-from tallyho.app.app import App
+from tallyho.app.main_window import App
+from tallyho.domain.todo import Todo
+from tallyho.services.todo_service import TodoService
 
 # You should use a QT Stacked Widget for multiple tabs
 
 def main() -> None:
-    applcation: QApplication = QApplication([])
+    application: QApplication = QApplication([])
+    
+    # Force dark theme because it is superior
     qdarktheme.setup_theme(
         theme="dark",
         corner_shape="rounded",
@@ -15,9 +20,16 @@ def main() -> None:
                 "primary": "#cba6f7"
             }
         })
+    
+    # Global default font size
+    font = application.font()
+    font.setPointSize(12)
+    application.setFont(font)
+
+    TodoService.todo = Todo(str(Path.home() / "todo" / "todo.txt"))
     window = App()
     window.show()
-    _ = applcation.exec()
+    _ = application.exec()
 
 if __name__ == "__main__":
     main()
