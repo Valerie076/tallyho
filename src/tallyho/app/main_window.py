@@ -15,9 +15,16 @@ from tallyho.ui.main_window import Ui_Tallyho
 from tallyho.app.task import TaskWidget
 
 class App(QMainWindow, Ui_Tallyho):
+    """
+    An instance of the main App.
+    """
+
     UNCATEGORIZED: str = "~uncategorized~"
 
     def __init__(self) -> None:
+        """
+        Initialize an instance of the App.
+        """
         super().__init__()
         self.setupUi(self)
 
@@ -45,6 +52,9 @@ class App(QMainWindow, Ui_Tallyho):
         self.hiddenCheckBox.toggled.connect(lambda checked: self.update_todo("hidden", checked))
 
     def update_project_tree(self) -> None:
+        """
+        Update the left sidebar's project tree contents.
+        """
         model = QStandardItemModel()
         model.setHorizontalHeaderLabels(["Project", "Task Count"])
 
@@ -95,6 +105,9 @@ class App(QMainWindow, Ui_Tallyho):
         self.projectsTree.selectionModel().currentChanged.connect(self.on_project_changed)
 
     def update_task_list(self) -> None:
+        """
+        Update the main task list when switching projects.
+        """
         self.clear_task_list()
         self.projectLabel.setText(TodoService.selected_project.replace("/", " > "))
         if TodoService.todo:
@@ -103,6 +116,9 @@ class App(QMainWindow, Ui_Tallyho):
                     self.add_task(task)
 
     def clear_task_list(self) -> None:
+        """
+        Reset the task list and clear all current tasks.
+        """
         layout = self.tasksContainer.layout()
         for i in range(layout.count(), -1, -1):
             item = layout.takeAt(i)
@@ -110,6 +126,12 @@ class App(QMainWindow, Ui_Tallyho):
                 item.widget().deleteLater()
 
     def add_task(self, task: Task) -> None:
+        """
+        Add a task to the task list.
+
+        :param task: The task to add to the task list.
+        :type task: Task
+        """
         task_widget = TaskWidget(task)
         task_widget.setMinimumHeight(120)
         self.tasksContainer.layout().addWidget(task_widget)
@@ -118,6 +140,14 @@ class App(QMainWindow, Ui_Tallyho):
         task_widget.taskButton.clicked.connect(lambda: self.update_details(task))
     
     def on_project_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        """
+        A hook function for when the project is changed from the left sidebar project tree. This updates the selected project.
+
+        :param current: The selected project in the tree.
+        :type current: QModelIndex
+        :param previous: The previously selected object in the tree.
+        :type previous: QModelIndex
+        """
         parent: str = current.parent().siblingAtColumn(0).data()
         if parent:
             # Clicked on a child
@@ -129,6 +159,12 @@ class App(QMainWindow, Ui_Tallyho):
         self.update_task_list()
 
     def update_details(self, task: Task) -> None:
+        """
+        Update task details in the GUI.
+
+        :param task: The task to update details for.
+        :type task: Task
+        """
         TodoService.selected_task = task
         self.descriptionEdit.setText(task.desc)
         self.detailsTextEdit.setPlainText(task.details)
@@ -161,6 +197,14 @@ class App(QMainWindow, Ui_Tallyho):
         self.hiddenCheckBox.setCheckState(Qt.CheckState.Checked if task.hidden else Qt.CheckState.Unchecked)
     
     def update_todo(self, property: str, value: Any) -> None:
+        """
+        Modify the todo.txt file with the selected task and update its UI.
+
+        :param property: The attribute of the selected task to modify.
+        :type property: str
+        :param value: The value for the attribute to be set to.
+        :type value: Any
+        """
         task = TodoService.selected_task
 
         task_index: int = TodoService.todo.tasks.index(task)
@@ -180,6 +224,9 @@ class App(QMainWindow, Ui_Tallyho):
         self.update_planner()
     
     def update_planner(self) -> None:
+        """
+        Update the UI of the planner.
+        """
         self.clear_planner()
         planner = PlannerService.generate_planner(TodoService.todo)
 
@@ -198,10 +245,11 @@ class App(QMainWindow, Ui_Tallyho):
         TodoService.selected_task = TodoService.todo.tasks[0]
     
     def clear_planner(self) -> None:
-        print("START")
+        """
+        Clear the content of the planner.
+        """
         layout = self.plannerLayout.layout()
         for i in range(layout.count(), -1, -1):
             item = layout.takeAt(i)
             if item and item.widget():
-                print("HII")
                 item.widget().deleteLater()

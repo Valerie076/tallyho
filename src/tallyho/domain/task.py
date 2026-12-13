@@ -6,6 +6,7 @@ from tallyho.domain.length import Length
 from tallyho.domain.recurrence import Recurrence
 
 class Task(tallies.Task):
+    """A class representing a single Tallyho task."""
     def __init__(
         self,
         desc: str,
@@ -26,6 +27,44 @@ class Task(tallies.Task):
         links: list[str] | None = None,
         hidden: bool | None = None
     ) -> None:
+        """
+        Initialize a Task object.
+
+        :param desc: Description of the task
+        :type desc: str
+        :param creation_date: Date of creation in format YYYY-MM-DD, defaults to current system day
+        :type creation_date: str | None, optional
+        :param completion_date: Date of task completion, defaults to None. A provided value implicates completed true
+        :type completion_date: str | None, optional
+        :param priority: Priority of task, defaults to None
+        :type priority: Priority | None, optional
+        :param projects: Projects the task is a subtask of, defaults to None
+        :type projects: list[str] | None, optional
+        :param contexts: Contexts the task exists in, defaults to None
+        :type contexts: list[str] | None, optional
+        :param tags: Custom data tags for the task, defaults to None
+        :type tags: dict[str, str] | None, optional
+        :param completed: Whether or not the task is completed, defaults to False
+        :type completed: bool, optional
+        :param due: The date the task is due, defaults to None
+        :type due: str | None, optional
+        :param threshold: The date the task becomes available to complete, defaults to None
+        :type threshold: str | None, optional
+        :param scheduled: The date the task is scheduled to be completed, defaults to None
+        :type scheduled: str | None, optional
+        :param recurrence: How often the event occurs, defaults to None
+        :type recurrence: Recurrence | None, optional
+        :param length: The length of time it takes to complete the task, defaults to None
+        :type length: Length | None, optional
+        :param difficulty: How difficult the task is, from 0 to 1, defaults to None
+        :type difficulty: float | None, optional
+        :param details: Long-form description of the event, defaults to None
+        :type details: str | None, optional
+        :param links: Links relevant to the task, defaults to None
+        :type links: list[str] | None, optional
+        :param hidden: Whether the task should be hidden. Used mainly internally to hide project roots, defaults to None
+        :type hidden: bool | None, optional
+        """
         super().__init__(desc, creation_date, completion_date, priority, projects, contexts, tags, completed)
         self.due: str | None = due
         self.threshold: str | None = threshold
@@ -39,6 +78,12 @@ class Task(tallies.Task):
     
     @override
     def __str__(self) -> str:
+        """
+        Returns a properly-formatted todo.txt string.
+
+        :return: todo.txt string
+        :rtype: str
+        """
         out: str = super().__str__()
 
         if out[-1] != " ":
