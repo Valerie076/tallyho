@@ -27,17 +27,17 @@ jobs:
       - name: Build on Linux
         if: runner.os == 'Linux'
         run: |
-          pyinstaller --onefile --windowed --name "Tallyho-Linux" --add-data "ui:ui" --collect-all "tallies" main.py
+          pyinstaller --onefile --windowed --name "Tallyho-Linux" --paths src --add-data "src/tallyho/ui:tallyho/ui" --collect-all "tallies" src/tallyho/main.py
 
       - name: Build on Windows
         if: runner.os == 'Windows'
         run: |
-          pyinstaller --onefile --windowed --name "Tallyho-Windows" --add-data "ui;ui" --collect-all "tallies" main.py
+          pyinstaller --onefile --windowed --name "Tallyho-Windows" --paths src --add-data "src/tallyho/ui;tallyho/ui" --collect-all "tallies" src/tallyho/main.py
 
       - name: Build on macOS
         if: runner.os == 'macOS'
         run: |
-          pyinstaller --windowed --name "Tallyho-macOS" --add-data "ui:ui" --collect-all "tallies" main.py
+          pyinstaller --windowed --name "Tallyho-macOS" --paths src --add-data "src/tallyho/ui:tallyho/ui" --collect-all "tallies" src/tallyho/main.py
           cd dist
           zip -r Tallyho-macOS.zip Tallyho-macOS.app
           rm -rf Tallyho-macOS Tallyho-macOS.app
