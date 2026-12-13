@@ -5,7 +5,17 @@ from tallyho.services.todo_service import TodoService
 from tallyho.ui.task import Ui_Task
 
 class TaskWidget(QWidget, Ui_Task):
+    """
+    An instance of a Task UI element.
+    """
+
     def __init__(self, task: Task) -> None:
+        """
+        Initialize a Task widget.
+
+        :param task: The task to link to the widget.
+        :type task: Task
+        """
         super().__init__()
         self.task: Task = task
         self.setupUi(self)
@@ -14,6 +24,9 @@ class TaskWidget(QWidget, Ui_Task):
         self.radioButton.clicked.connect(self.toggle_complete)
     
     def update_ui(self) -> None:
+        """
+        Update the UI of the task widget with correct values.
+        """
         self.descriptionLabel.setText(self.task.desc)
         self.projectsLabel.setText(" ".join(["+" + t for t in self.task.projects]))
         self.contextsLabel.setText(" ".join(["@" + c for c in self.task.contexts]))
@@ -25,6 +38,9 @@ class TaskWidget(QWidget, Ui_Task):
         self.radioButton.setChecked(self.task.get_completed())
     
     def toggle_complete(self) -> None:
+        """
+        Toggle the completion status of the task.
+        """
         for task in TodoService.todo.tasks:
             if task.desc == self.task.desc and task.projects == self.task.projects and task.creation_date == self.task.creation_date and task.difficulty == self.task.difficulty and task.threshold == self.task.threshold and task.due == self.task.due and task.priority == self.task.priority and task.contexts == self.task.contexts:
                 self.task.set_completed(not self.task.get_completed())

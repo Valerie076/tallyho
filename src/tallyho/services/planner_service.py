@@ -8,8 +8,24 @@ from tallyho.domain.task import Task
 from tallyho.domain.todo import Todo
 
 class PlannerService:
+    """
+    A service to manage data regarding the planner.
+    """
+    
     @staticmethod
     def generate_planner(todo: Todo, tasks_per_day: int = 3, duration: int = 7) -> dict[date, list[Task]]:
+        """
+        Generate a planner for a todo object.
+
+        :param todo: The todo object to generate a planner for.
+        :type todo: Todo
+        :param tasks_per_day: The target number of tasks for each day, defaults to 3
+        :type tasks_per_day: int, optional
+        :param duration: The number of days into the future to generate a planner for, defaults to 7
+        :type duration: int, optional
+        :return: A dictionary of the day and each task scheduled to be completed on that day.
+        :rtype: dict[date, list[Task]]
+        """
         p: dict[date, list[Task]] = { }
 
         planner: list[Task] = []
