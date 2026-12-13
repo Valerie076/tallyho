@@ -242,7 +242,13 @@ class App(QMainWindow, Ui_Tallyho):
                         task.scheduled = plan.scheduled
                         day_widget.add_task(task)
         
-        TodoService.selected_task = TodoService.todo.tasks[0]
+        sel: Task | None = TodoService.selected_task
+        if sel == None:
+            TodoService.selected_task = TodoService.todo.tasks[0]
+            return
+        for task in TodoService.todo.tasks:
+            if task.desc == sel.desc and task.projects == sel.projects and task.creation_date == sel.creation_date and task.difficulty == sel.difficulty and task.threshold == sel.threshold and task.due == sel.due and task.priority == sel.priority and task.contexts == sel.contexts:
+                TodoService.selected_task = task
     
     def clear_planner(self) -> None:
         """
