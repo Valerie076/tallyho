@@ -11,7 +11,7 @@ class Task(tallies.Task):
         desc: str,
         creation_date: str | None = None,
         completion_date: str | None = None,
-        priority: tallies.Priority | None = None,
+        priority: tallies.Priority = tallies.Priority.NONE,
         projects: list[str] | None = None,
         contexts: list[str] | None = None,
         tags: dict[str, str] | None = None,
@@ -35,17 +35,20 @@ class Task(tallies.Task):
         self.difficulty: float | None = difficulty
         self.details: str | None = details
         self.links: list[str] | None = links
-        self.hidden: bool | None = None
+        self.hidden: bool | None = hidden
     
     @override
     def __str__(self) -> str:
         out: str = super().__str__()
 
-        out += f" due:{self.due} " if self.due else ""
+        if out[-1] != " ":
+            out += " "
+
+        out += f"due:{self.due} " if self.due else ""
 
         out += f"t:{self.threshold} " if self.threshold else ""
 
-        out += f"t:{self.scheduled} " if self.scheduled else ""
+        out += f"s:{self.scheduled} " if self.scheduled else ""
 
         if self.recurrence:
             out += str(self.recurrence) + " "
@@ -63,4 +66,4 @@ class Task(tallies.Task):
         desc_loc = out.find(self.desc) + len(self.desc)
         out = out[:desc_loc].strip() + " | " + self.details.strip() + " " + out[desc_loc:].strip() + " " if self.details else out
 
-        return out
+        return out.strip()

@@ -12,7 +12,8 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_Task(object):
     def setupUi(self, Task):
         Task.setObjectName("Task")
-        Task.resize(931, 308)
+        Task.resize(573, 120)
+        Task.setMaximumSize(QtCore.QSize(16777215, 120))
         self.verticalLayout_2 = QtWidgets.QVBoxLayout(Task)
         self.verticalLayout_2.setObjectName("verticalLayout_2")
         self.mainHorizontalLayout = QtWidgets.QHBoxLayout()

@@ -2,6 +2,7 @@ import re
 
 import tallies  # pyright: ignore[reportMissingTypeStubs]
 
+from tallyho.domain.filters import *
 from tallyho.domain.length import Length
 from tallyho.domain.period import Period
 from tallyho.domain.recurrence import Recurrence
@@ -40,6 +41,8 @@ class Todo:
             if parts[0][1].isupper() and parts[0][1].isalpha():
                 task.priority = tallies.Priority[parts[0][1]]
             _ = parts.pop(0)
+        else:
+            task.priority = tallies.Priority.NONE
 
         # If it has 1 date, assume creation date, if it has 2 dates, it is both 
         date1_match: re.Match[str] | None = re.match(r"\d{4}-\d{2}-\d{2}", parts[0])
@@ -163,13 +166,14 @@ class Todo:
         desc: str = "Task",
         creation_date: str | None = None,
         completion_date: str | None = None,
-        priority: tallies.Priority | None = None,
+        priority: tallies.Priority = tallies.Priority.NONE,
         projects: list[str] | None = None,
         contexts: list[str] | None = None,
         tags: dict[str, str] | None = None,
         completed: bool = False,
         due: str | None = None,
         threshold: str | None = None,
+        scheduled: str | None = None,
         recurrence: Recurrence | None = None,
         length: Length | None = None,
         difficulty: float | None = None,
@@ -188,6 +192,7 @@ class Todo:
             completed,
             due,
             threshold,
+            scheduled,
             recurrence,
             length,
             difficulty,
@@ -195,7 +200,7 @@ class Todo:
             links,
             hidden
         )
-        
+
         self.tasks.append(task)
         self.save()
         return task
@@ -213,14 +218,104 @@ class Todo:
                         else [task for task in self.tasks if query.upper() in task.desc.upper()]
         return sorted(result, key=lambda t: t.desc)
 
-    def filter(self, filter: tallies.Filter, value: str) -> list[Task]:
-        match filter:
-            case tallies.Filter.PRIORITY:
-                return []
-                # return [task for task in self.tasks if task.priority]
-            case tallies.Filter.PROJECTS:
-                return [task for task in self.tasks if value in task.projects]
-            case tallies.Filter.CONTEXTS:
-                return [task for task in self.tasks if value in task.contexts]
-            case _:
-                return []
+    @staticmethod
+    def filter_tasks(tasks: list[Task], *args: tallies.Filter) -> list[Task]:
+        out: list[Task] = tasks
+        for filter in args:
+            if isinstance(filter, tallies.FilterPriority):
+                out = out
+                # return [task for task in out if task.priority]
+            elif isinstance(filter, tallies.FilterProjects):
+                if "/" in filter.value:
+                    if "/~uncategorized~" in filter.value:
+                        out = [task for task in out if filter.value[:filter.value.index("/")] in task.projects]
+                    else:
+                        out = [task for task in out if filter.value in task.projects]
+                else:
+                    t: list[Task] = []
+                    for task in out:
+                        for project in task.projects:
+                            if "/" in project and project[:project.index("/")] == filter.value:
+                                t.append(task)
+                            else:
+                                if project == filter.value:
+                                    t.append(task)
+                    out = t
+            elif isinstance(filter, tallies.FilterContexts):
+                out = [task for task in out if filter.value in task.contexts]
+            elif isinstance(filter, FilterThreshold):
+                match filter.operator:
+                    case ">=":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) >= filter.date) or task.threshold == None]
+                    case ">":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) > filter.date) or task.threshold == None]
+                    case "<=":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) <= filter.date) or task.threshold == None]
+                    case "<":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) < filter.date) or task.threshold == None]
+                    case "==":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) == filter.date) or task.threshold == None]
+                    case "!=":
+                        out = [task for task in out if (task.threshold and Todo.convert_date_str_to_date(task.threshold) != filter.date) or task.threshold == None]
+                    case _:
+                        out = out
+            elif isinstance(filter, FilterScheduled):
+                match filter.operator:
+                    case ">=":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) >= filter.date]
+                    case ">":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) > filter.date]
+                    case "<=":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) <= filter.date]
+                    case "<":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) < filter.date]
+                    case "==":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) == filter.date]
+                    case "!=":
+                        out = [task for task in out if task.scheduled and Todo.convert_date_str_to_date(task.scheduled) != filter.date]
+                    case _:
+                        out = out
+            elif isinstance(filter, FilterDue):
+                match filter.operator:
+                    case ">=":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) >= filter.date]
+                    case ">":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) > filter.date]
+                    case "<=":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) <= filter.date]
+                    case "<":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) < filter.date]
+                    case "==":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) == filter.date]
+                    case "!=":
+                        out = [task for task in out if task.due and Todo.convert_date_str_to_date(task.due) != filter.date]
+                    case _:
+                        out = out
+            elif isinstance(filter, FilterDifficulty):
+                match filter.operator:
+                    case ">=":
+                        out = [task for task in out if task.difficulty and task.difficulty >= filter.difficulty]
+                    case ">":
+                        out = [task for task in out if task.difficulty and task.difficulty > filter.difficulty]
+                    case "<=":
+                        out = [task for task in out if task.difficulty and task.difficulty <= filter.difficulty]
+                    case "<":
+                        out = [task for task in out if task.difficulty and task.difficulty < filter.difficulty]
+                    case "==":
+                        out = [task for task in out if task.difficulty and task.difficulty == filter.difficulty]
+                    case "!=":
+                        out = [task for task in out if task.difficulty and task.difficulty != filter.difficulty]
+                    case _:
+                        out = out
+            elif isinstance(filter, tallies.FilterHidden):
+                out = [task for task in out if (task.hidden and filter.value) or (task.hidden == None and not filter.value)]
+
+        return out
+    
+    def filter(self, *args: tallies.Filter) -> list[Task]:
+        return self.filter_tasks(self.tasks, *args)
+        
+    @staticmethod
+    def convert_date_str_to_date(date_str: str) -> date:
+        year, month, day = list(map(int, date_str.split("-")))
+        return date(year, month, day)
