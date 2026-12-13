@@ -1,3 +1,5 @@
+todo.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -149,8 +151,9 @@ activemq-data/
 
 # Environments
 .env
-.envrc
 .venv
+.direnv
+direnv/
 env/
 venv/
 ENV/
